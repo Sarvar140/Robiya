@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160d20">
+<title>Robiya — Senga atalgan maktub ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+:root{--pink:#ff8fb7;--rose:#f6b6cf;--cream:#fff4f8;--glass:rgba(255,255,255,.105)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100svh;color:var(--cream);font-family:Manrope,system-ui,sans-serif;background:
+radial-gradient(ellipse at 15% 15%,rgba(170,75,135,.30),transparent 38%),
+radial-gradient(ellipse at 85% 75%,rgba(92,65,155,.30),transparent 42%),
+linear-gradient(135deg,#100b1c,#241226 52%,#100d22);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;width:330px;height:330px;border-radius:50%;filter:blur(85px);opacity:.22;pointer-events:none;z-index:0}
+body:before{background:#ff5d9e;top:-120px;right:-100px}
+body:after{background:#8e6cff;bottom:-140px;left:-120px}
+.stars,.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.5;animation:twinkle 3s infinite ease-in-out}
+@keyframes twinkle{50%{opacity:.12;transform:scale(.55)}}
+.float-heart{position:absolute;bottom:-45px;color:#ff9fca;opacity:0;animation:rise linear infinite;text-shadow:0 0 18px #ff75b5}
+@keyframes rise{0%{transform:translateY(0) rotate(0) scale(.7);opacity:0}12%{opacity:.55}85%{opacity:.35}100%{transform:translateY(-115vh) rotate(28deg) scale(1.2);opacity:0}}
+main{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:34px 18px}
+.hero{width:min(100%,760px);text-align:center}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:#f4b8d1;margin-bottom:15px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(3.2rem,11vw,6.2rem);line-height:.95;margin:0;color:#fff2f8;text-shadow:0 5px 35px #ff7eb24d;font-weight:600}
+.subtitle{color:#e8cbd9;font-size:clamp(.9rem,2.6vw,1.05rem);margin:18px 0 36px;line-height:1.8}
+.envelope-wrap{display:grid;place-items:center;margin:0 auto 28px;perspective:1000px}
+.envelope-button{position:relative;width:min(330px,82vw);height:220px;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 22px 35px rgba(0,0,0,.35));transition:transform .35s}
+.envelope-button:hover{transform:translateY(-7px) scale(1.025)}
+.envelope{position:absolute;inset:25px 0 0;border-radius:10px;background:linear-gradient(145deg,#f6b7d0,#d879a7);overflow:visible}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49.5%,rgba(255,255,255,.22) 50%,transparent 51%);border-radius:10px}
+.flap{position:absolute;top:0;left:0;width:100%;height:62%;transform-origin:top;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(145deg,#ffd4e4,#e99abc);z-index:4;transition:transform .9s cubic-bezier(.2,.75,.2,1)}
+.pocket{position:absolute;inset:0;clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);background:linear-gradient(145deg,#f3a9c7,#d879a7);z-index:3;border-radius:10px}
+.letter-peek{position:absolute;left:8%;width:84%;height:80%;top:-5%;border-radius:7px;background:#fff8fb;z-index:2;transition:transform .9s cubic-bezier(.2,.75,.2,1);display:grid;place-items:center;color:#bd648c;font-family:"Cormorant Garamond",serif;font-size:2rem}
+.seal{position:absolute;z-index:5;left:50%;top:51%;transform:translate(-50%,-50%);width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a72d65,#6e1e52);color:white;font-size:22px;box-shadow:0 5px 16px #76204c66;transition:opacity .3s}
+.envelope-button.open .flap{transform:rotateX(180deg);z-index:1}
+.envelope-button.open .letter-peek{transform:translateY(-105px)}
+.envelope-button.open .seal{opacity:0}
+.tap{font-size:.82rem;color:#eac8d9;letter-spacing:.04em;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.hint{margin-top:11px;font-size:.75rem;color:#caa8ba}
+footer{margin-top:48px;color:#a98b9f;font-size:.72rem;letter-spacing:.08em}
+.modal{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,5,14,.76);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+.modal.show{display:flex;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.letter-card{position:relative;width:min(100%,760px);max-height:min(88svh,900px);overflow:hidden;border:1px solid rgba(255,255,255,.22);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.07));box-shadow:0 25px 90px #0008;backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);animation:cardIn .65s cubic-bezier(.2,.8,.2,1)}
+@keyframes cardIn{from{transform:translateY(35px) scale(.96);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.card-top{padding:27px 28px 16px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+.card-top .tiny{font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:#f6b8d2}
+.card-top h2{font:600 clamp(2.2rem,7vw,3.4rem)/1 "Cormorant Garamond",Georgia,serif;margin:8px 0 0;color:#fff2f8}
+.close{position:absolute;right:15px;top:14px;width:38px;height:38px;border:1px solid #ffffff35;border-radius:50%;background:#ffffff12;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+.letter-content{padding:24px clamp(19px,5vw,48px) 30px;overflow-y:auto;max-height:calc(min(88svh,900px) - 130px);scrollbar-color:#d88eaf transparent;scrollbar-width:thin}
+.letter-content p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(1.12rem,2.8vw,1.42rem);line-height:1.68;color:#fff4f8;margin:0 0 20px;white-space:normal}
+.letter-content p:first-child{color:#ffd2e4}
+.signature{text-align:center;padding:15px 0 6px;font:600 clamp(2rem,7vw,3rem) "Cormorant Garamond",Georgia,serif;color:#ffb4d0}
+.signature small{display:block;font:500 .78rem Manrope,sans-serif;letter-spacing:.12em;color:#e8c6d6;margin-top:8px}
+.music-toggle{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid rgba(255,255,255,.24);border-radius:999px;padding:11px 15px;background:rgba(255,255,255,.12);color:#ffeaf3;font:500 .78rem Manrope,sans-serif;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 25px #0003;cursor:pointer}.music-toggle:hover{background:rgba(255,255,255,.2)}
+@media(max-width:520px){main{padding:28px 15px}.envelope-button{height:195px}.envelope{inset:22px 0 0}.card-top{padding:25px 18px 14px}.letter-content{padding:20px 20px 25px}.letter-content p{line-height:1.58}.modal{padding:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div><div class="hearts" id="hearts"></div>
+<button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ Musiqa: o‘chiq</button>
+<main>
+<section class="hero">
+  <div class="eyebrow">Yurakdan chiqqan so‘zlar</div>
+  <h1>Robiya <span style="color:#ff9fc5">♡</span></h1>
+  <p class="subtitle">Ba’zi tuyg‘ularni aytish uchun so‘z topish qiyin…<br>Bu maktub esa aynan sen uchun.</p>
+  <div class="envelope-wrap">
+    <button class="envelope-button" id="envelope" aria-label="Maktubni ochish">
+      <span class="envelope">
+        <span class="letter-peek">Senga… ♡</span>
+        <span class="flap"></span>
+        <span class="pocket"></span>
+        <span class="seal">♥</span>
+      </span>
+    </button>
+  </div>
+  <div class="tap">✧ Konvert ustiga bos ✧</div>
+  <div class="hint">Senga atalgan samimiy maktub</div>
+  <footer>MAJBURLASH EMAS — FAQAT YURAKDAGI HAQIQAT ♡</footer>
+</section>
+</main>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+  <article class="letter-card">
+    <button class="close" id="close" aria-label="Yopish">×</button>
+    <header class="card-top"><div class="tiny">Faqat sen uchun</div><h2 id="letterTitle">Robiya…</h2></header>
+    <div class="letter-content">
+      <p>Robiya, bu so‘zlarni senga aytish uchun qancha vaqt kerak bo‘lganini, qancha ichki kurashlardan o‘tganimni balki to‘liq tasavvur ham qilmassan.</p>
+      <p>Birinchi kursda, kollejga ilk qadam qo‘ygan kezlarimda seni ko‘rib, yuragimning ilk bor o‘zgacha ura boshlagani hali ham esimda. Ko‘zlaring, ovozing, xaraktering — hammasi menga shunchalik yoqardiki, yoningga borganimda gaplarim birdan esimdan chiqib qolardi. Qo‘rqardim, lekin bu qo‘rquv ortida juda katta va pok tuyg‘u bor edi. Yozda sirim ochilib, o‘sha yolg‘iz lahzada «Meni sevasanmi?» deb so‘raganingda, yuragimdagi bor haqiqatni aytdim. Sen esa «Men yaxshi qiz emasman, meni sevma» deding. Men esa senga baribir sevishimni aytdim.</p>
+      <p>O‘sha rad javobi menga qanchalik og‘ir botganini bilmaysan. Undan oldin ham ichimda oilaviy muammolar, ko‘chadagi tashvishlar, o‘zim bilan o‘zim olishib, yiqilib-turishlardan qolgan og‘riqlar bor edi. Lekin sening rad javobing hayotga bo‘lgan qiziqishimni ham so‘ndirgandek bo‘ldi. Ikkinchi kursgacha o‘tgan vaqt men uchun eng qorong‘i kunlar edi. Seni har kuni sog‘inardim, qattiq sevardim, hatto o‘z jonimga qasd qilish darajasigacha bordim. Qaytib keldim, lekin ichimda qiziqishlar, intilishlar o‘lgan edi, depressiyaga tushib qolgandim, ahvolim juda yomon edi.</p>
+      <p>Ikkinchi kursga o‘tganda men butunlay o‘zgargandim. O‘zi introvert edim, bu voqealardan keyin esa odamlardan umuman uzoqlashib ketdim, yolg‘iz yurardim. Sen esa buni kuzatib yurgan ekansan, men bilmasdim. Bir kuni yolg‘iz suhbatlashib qolganimizda «odamlardan uzoqlashyapsan, juda yopiq odamsan, hech kimga hech narsa aytmaysan» deb so‘raganingda, ilk bor hayotimda kimgadir ichimdagi bor dardimni aytdim. Oilaviy muammolarimni, ko‘chadagi muammolarimni, qiynayotgan og‘riqlarimni aytdim. Sen esa meni tushunding, tinch eshitding. Keyin o‘zing ham ichingdagilarni aytding — uydagi muammolaringni, senga sevaman deb aldab, hislaring bilan o‘ynab, foydalanishganini, shuning uchun hech kimga ishonmasligingni aytding. Men bularni bilmagandim, Robiya.</p>
+      <p>Bir hafta o‘tib, darsdan keyin qolib, men bilan dardlashadigan bo‘lding. O‘zing haqingda hamma narsani aytding, mendan boshqasi seni eshitmasligini va to‘g‘ri tushunmasligini aytding. Menga ishona boshlading, va bu sevgiga aylanib ketdi. Sening hayotingda muhim odamga aylana boshladim, va sen «Seni sevaman» deding. Men hissiyotsiz edim, sen esa hissiyotlarimni qaytarding. Muammolarimni unutishimga yordam berding. Yoningda o‘zimni erkin va xavfsiz his qilardim. Sen menga hayotga qiziqishimni qaytarding, mening hayotimga aylandim — sen mening hayotimga aylanding.</p>
+      <p>Men seni yana qaytadan sevib qoldim. Bu sevgi — og‘riqlardan, sinovlardan va tushunishdan o‘tgan, ishonch bilan mustahkamlangan sevgi. Hayotimga qaytganing uchun va meni qaytadan tiriltirganing uchun senga chin dildan rahmat.</p>
+      <p>Manga ishonganin uchun kotta rahmat san uchun qo‘limdan kelganini qilaman.</p>
+      <div class="signature">Seni sevaman, Robiya <span>♡</span><small>YURAGIMDAGI ENG SAMIMIY SO‘ZLAR</small></div>
+    </div>
+  </article>
+</div>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<65;i++){const s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.animationDuration=(2+Math.random()*3)+'s';stars.appendChild(s)}
+const hearts=document.getElementById('hearts');
+for(let i=0;i<18;i++){const h=document.createElement('span');h.className='float-heart';h.textContent=['♡','♥','✧'][i%3];h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*20)+'px';h.style.animationDuration=(10+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*20)+'s';hearts.appendChild(h)}
+const envelope=document.getElementById('envelope'),modal=document.getElementById('modal'),close=document.getElementById('close');
+const musicToggle=document.getElementById('musicToggle');
+let audioContext=null, musicNodes=[], musicOn=false, musicTimer=null;
+function startSoftMusic(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==='suspended')audioContext.resume();
+  const master=audioContext.createGain();master.gain.value=0.0001;master.connect(audioContext.destination);
+  master.gain.setTargetAtTime(0.055,audioContext.currentTime,1.8);
+  musicNodes.push(master);
+  // Original, gentle ambient arpeggio generated in-browser; no external track required.
+  const chords=[
+    [261.63,329.63,392.00,493.88],
+    [220.00,261.63,329.63,392.00],
+    [174.61,220.00,261.63,349.23],
+    [196.00,246.94,293.66,392.00]
+  ];
+  let step=0;
+  function playNote(){
+    if(!musicOn)return;
+    const chord=chords[Math.floor(step/4)%chords.length];
+    const freq=chord[step%4];
+    const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+    osc.type='sine';osc.frequency.value=freq;
+    gain.gain.setValueAtTime(0.0001,audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.10,audioContext.currentTime+0.8);
+    gain.gain.exponentialRampToValueAtTime(0.0001,audioContext.currentTime+4.2);
+    osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioContext.currentTime+4.3);
+    step++;
+  }
+  playNote();musicTimer=setInterval(playNote,1150);
+}
+function stopSoftMusic(){
+  musicOn=false;
+  if(musicTimer)clearInterval(musicTimer);
+  if(audioContext){musicNodes.forEach(n=>{try{n.gain.setTargetAtTime(0.0001,audioContext.currentTime,.35)}catch(e){}});setTimeout(()=>{musicNodes=[]},1500)}
+  musicToggle.textContent='♫ Musiqa: o‘chiq';musicToggle.setAttribute('aria-pressed','false');
+}
+function toggleMusic(){
+  if(musicOn){stopSoftMusic();return}
+  musicOn=true;startSoftMusic();musicToggle.textContent='♫ Musiqa: yoqilgan';musicToggle.setAttribute('aria-pressed','true');
+}
+function openLetter(){envelope.classList.add('open');setTimeout(()=>modal.classList.add('show'),650);if(!musicOn)toggleMusic()}
+function closeLetter(){modal.classList.remove('show');envelope.classList.remove('open')}
+envelope.addEventListener('click',openLetter);close.addEventListener('click',closeLetter);
+musicToggle.addEventListener('click',toggleMusic);
+modal.addEventListener('click',e=>{if(e.target===modal)closeLetter()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLetter()});
+</script>
+</body>
+</html>
